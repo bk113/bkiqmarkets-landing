@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BK/IQ — Personal Market Research Notes</title>
-<meta name="description" content="A personal hobby project — systematic frameworks for observing cross-asset market fragility and regime shifts, before they show up in realised loss. Not investment advice. Not a commercial product." />
+<meta name="description" content="A personal hobby project — systematic frameworks for observing cross-asset market fragility and regime shifts. Not investment advice. Not a commercial product." />
 
 <!-- OpenGraph -->
 <meta property="og:title" content="BK/IQ — Personal Market Research Notes" />
@@ -840,7 +840,7 @@
 
     <p class="lede">
       BK/IQ is a public notebook on cross-asset fragility: a systematic read on where structural
-      stress is accumulating across markets, before it shows up as realised loss — written in
+      stress is accumulating across markets — written in
       spare evenings by one risk practitioner, for the discipline of writing it down.
     </p>
 
@@ -983,8 +983,8 @@
         <div class="card-num">01</div>
         <div class="card-title">Fragility</div>
         <p class="card-body">
-          A six-pillar composite that surfaces structural vulnerability across a universe of instruments —
-          before it shows up in realised loss. Decomposable into its drivers. Updated daily.
+          A six-pillar composite that surfaces structural vulnerability across a universe of instruments.
+          Decomposable into its drivers. Updated each weekday.
         </p>
         <div class="card-tags">
           <span>Drawdown · CVaR · Contagion</span><br>
@@ -1001,12 +1001,12 @@
         <p class="card-body">
           A three-model ensemble on world (ACWI) volatility and drawdown — a deterministic state machine,
           a walk-forward Hidden Markov Model, and a Gaussian Mixture cross-check — voting Moderate, Stressed
-          or Crisis by union-of-risk consensus. The HMM's posteriors are built to flag transition risk
-          before the headline call moves.
+          or Crisis by consensus, with the most severe model call winning. The HMM also reports the
+          probability of each regime, estimated from data up to the current session only.
         </p>
         <div class="card-tags">
           <span>State Machine · HMM · GMM</span><br>
-          <span>Consensus · Transition Risk</span>
+          <span>Consensus · Regime Probabilities</span>
         </div>
       </div>
 
@@ -1017,14 +1017,16 @@
         <div class="card-num">03</div>
         <div class="card-title">Fear &amp; Greed</div>
         <p class="card-body">
-          BK/IQ's own build on the well-known fear/greed framework — seven 0–100 signals (momentum,
-          breadth, strength, credit and safe-haven demand), with breadth and strength measured across
-          108 instruments rather than the S&amp;P 500 alone. Where options-flow data isn't freely available,
-          VIX term structure stands in as the volatility-panic signal.
+          BK/IQ's own build on the well-known fear/greed framework — seven 0–100 signals (volatility,
+          momentum, breadth, safe haven, junk bonds, strength and term structure), with breadth and
+          strength measured across 108 instruments rather than the S&amp;P 500 alone. Volatility and
+          term structure are separate components: the first ranks the VIX against its 50-session
+          average, the second ranks the VIX/VIX3M ratio.
         </p>
         <div class="card-tags">
-          <span>Momentum · Breadth · Strength</span><br>
-          <span>Credit · Safe Haven · Vol Term</span>
+          <span>Volatility · Momentum · Breadth</span><br>
+          <span>Safe Haven · Junk Bonds</span><br>
+          <span>Strength · Term Structure</span>
         </div>
       </div>
 
@@ -1035,11 +1037,13 @@
         <div class="card-num">04</div>
         <div class="card-title">Cross-Asset Signals</div>
         <p class="card-body">
-          Observational signals synthesised from fragility, regime fit, momentum and cross-asset sentiment.
-          Descriptive only. No position recommendations, no buy/sell calls.
+          A descriptive ranking of the scored instruments by opportunity score: 0.30 × momentum
+          + 0.25 × inverse fragility + 0.20 × regime fit + 0.15 × signal (GREEN / AMBER / RED)
+          + 0.10 × volatility trend, each factor 0–100. Four rule-based screens sit alongside:
+          INCREASE, REDUCE, CONTRARIAN and TOP RISKS. Not a recommendation and not investment advice.
         </p>
         <div class="card-tags">
-          <span>Four-tier framework</span><br>
+          <span>Four screens</span><br>
           <span>Descriptive · Decomposable</span>
         </div>
       </div>
@@ -1054,7 +1058,7 @@
           Investor interest in AI-exposed markets has been intense enough this year to
           warrant its own dedicated read: the AI Markets basket, across the value chain
           &mdash; compute, silicon, hyperscalers, power, credit &mdash; grouped by layer
-          rather than by ETF, refreshed daily.
+          rather than by ETF, refreshed each weekday.
         </p>
         <div class="card-tags">
           <a href="https://dashboard.bkiqmarkets.com/ai-pulse/" style="color: var(--brass-deep); text-decoration: none; border-bottom: 1px solid var(--rule);">Read the AI Pulse notes &rarr;</a>
