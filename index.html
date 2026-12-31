@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BK/IQ — Personal Market Research Notes</title>
-<meta name="description" content="A personal hobby project — systematic frameworks for observing cross-asset market fragility and regime shifts, before they show up in realised loss. Not investment advice. Not a commercial product." />
+<meta name="description" content="A personal hobby project — systematic frameworks for observing cross-asset market fragility and regime shifts. Not investment advice. Not a commercial product." />
 
 <!-- OpenGraph -->
 <meta property="og:title" content="BK/IQ — Personal Market Research Notes" />
@@ -28,9 +28,9 @@
     --brass-deep: #7F6425;  /* darkened from #96762C — 3.75:1 on bone failed WCAG AA, now 4.93:1 */
     --rule: #D4CCB8;
     --card: #FBF7ED;
-    --up: #526D49;        /* Moderate band — darkened from #5C7A52 — 4.24:1 on bone failed WCAG AA, now 5.08:1 */
-    --stressed: #9C5A22;  /* Stressed band — darkened from initial draft for AA text contrast */
-    --down: #A6462E;      /* Crisis regime */
+    --up: #526D49;        /* LOW fragility band, live dot — darkened from #5C7A52 — 4.24:1 on bone failed WCAG AA, now 5.08:1 */
+    --stressed: #9C5A22;  /* ELEVATED fragility band — darkened from initial draft for AA text contrast */
+    --down: #A6462E;      /* CRITICAL fragility band */
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -297,7 +297,8 @@
     color: var(--bone);
   }
 
-  .seg-moderate { flex: 0 0 55%; background: var(--up); }
+  .seg-moderate { flex: 0 0 40%; background: var(--up); }
+  .seg-watch    { flex: 0 0 15%; background: var(--brass-deep); }
   .seg-stressed { flex: 0 0 15%; background: var(--stressed); }
   .seg-crisis   { flex: 0 0 30%; background: var(--down); }
 
@@ -327,7 +328,7 @@
 
   .regime-legend {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 28px;
     margin-top: 40px;
   }
@@ -342,6 +343,7 @@
   }
 
   .regime-legend .item.moderate { border-top-color: var(--up); }
+  .regime-legend .item.watch    { border-top-color: var(--brass-deep); }
   .regime-legend .item.stressed { border-top-color: var(--stressed); }
   .regime-legend .item.crisis   { border-top-color: var(--down); }
 
@@ -838,7 +840,7 @@
 
     <p class="lede">
       BK/IQ is a public notebook on cross-asset fragility: a systematic read on where structural
-      stress is accumulating across markets, before it shows up as realised loss — written in
+      stress is accumulating across markets — written in
       spare evenings by one risk practitioner, for the discipline of writing it down.
     </p>
 
@@ -848,9 +850,9 @@
     </p>
 
     <div class="hero-meta">
-      <span>~100 instruments</span><span class="sep">·</span>
-      <span>6 asset classes</span><span class="sep">·</span>
-      <span>Updated weekdays, 07:00 SGT</span>
+      <span>115 instruments</span><span class="sep">·</span>
+      <span>16 asset classes</span><span class="sep">·</span>
+      <span>Updated weekdays, early morning SGT</span>
     </div>
 
     <div class="cta-row">
@@ -867,42 +869,54 @@
     <div class="regime-head">
       <div>
         <div class="section-eyebrow">The Fragility Score</div>
-        <h2>One score.<br><em>Three bands.</em></h2>
+        <h2>One score.<br><em>Four bands.</em></h2>
       </div>
       <p class="regime-note">Six pillars — drawdown, CVaR, volatility, trend, correlation, vol-of-vol — condensed into a single 0–100 fragility read.</p>
     </div>
 
     <div class="regime-scale">
-      <div class="seg seg-moderate"><span>Moderate</span></div>
-      <div class="seg seg-stressed"><span>Stressed</span></div>
-      <div class="seg seg-crisis"><span>Crisis</span></div>
+      <div class="seg seg-moderate"><span>Low</span></div>
+      <div class="seg seg-watch"><span>Watch</span></div>
+      <div class="seg seg-stressed"><span>Elevated</span></div>
+      <div class="seg seg-crisis"><span>Critical</span></div>
     </div>
     <div class="regime-ticks">
       <span class="tick" style="left:0%">0</span>
+      <span class="tick" style="left:40%">40</span>
       <span class="tick" style="left:55%">55</span>
       <span class="tick" style="left:70%">70</span>
       <span class="tick" style="left:100%">100</span>
     </div>
 
+    <p class="regime-caption">
+      Thresholds shown are the system score and equity thresholds. Fixed income, commodities
+      and crypto use their own thresholds, listed on the Trust page.
+    </p>
+
     <div class="regime-legend">
       <div class="item moderate">
-        <h4>Moderate · &lt;55</h4>
-        <p>Baseline structural risk. No unusual buildup detected across the pillar composite.</p>
+        <h4>Low · &lt;40</h4>
+        <p>Score below 40. A description of price-stress characteristics, not a forecast.</p>
+      </div>
+      <div class="item watch">
+        <h4>Watch · 40 to &lt;55</h4>
+        <p>Score of 40 to below 55. A description of price-stress characteristics, not a forecast.</p>
       </div>
       <div class="item stressed">
-        <h4>Stressed · 55–69</h4>
-        <p>Fragility elevated across multiple pillars at once. Worth watching, not yet a crisis read.</p>
+        <h4>Elevated · 55 to &lt;70</h4>
+        <p>Score of 55 to below 70. A description of price-stress characteristics, not a forecast.</p>
       </div>
       <div class="item crisis">
-        <h4>Crisis · ≥70</h4>
-        <p>Broad-based structural stress — historically the band associated with sharp drawdowns.</p>
+        <h4>Critical · ≥70</h4>
+        <p>Score of 70 or more. A description of price-stress characteristics, not a forecast.</p>
       </div>
     </div>
 
     <p class="regime-caption">
       Illustrative classification thresholds, not today's reading — the score moves daily and
       is never shown as a forecast. This bands the Fragility Score specifically; the separate
-      Regime read (below) runs its own three-model vote on volatility and drawdown.
+      Regime read (below) runs its own three-model vote on volatility and drawdown, with its
+      own labels: Moderate, Stressed and Crisis.
       <a href="https://dashboard.bkiqmarkets.com">Read today's actual score in the notes →</a>
     </p>
   </div>
@@ -912,7 +926,7 @@
   <div class="container">
     <div class="pulse-head">
       <div class="pulse-eyebrow"><span class="live-dot"></span> Live — AI Markets basket</div>
-      <a href="https://dashboard.bkiqmarkets.com/ai.html" class="pulse-link">Read the AI Pulse notes →</a>
+      <a href="https://dashboard.bkiqmarkets.com/ai-pulse/" class="pulse-link">Read the AI Pulse notes →</a>
     </div>
 
     <div class="pulse-grid">
@@ -935,7 +949,7 @@
     </div>
 
     <div class="pulse-foot" id="pulse-status">
-      As of <span id="pulse-asof">—</span> · 19-instrument AI Markets basket, pulled live from the notebook's own data feed
+      As of <span id="pulse-asof">—</span> · the AI Markets basket, pulled live from the notebook's own data feed
     </div>
   </div>
 </section>
@@ -969,8 +983,8 @@
         <div class="card-num">01</div>
         <div class="card-title">Fragility</div>
         <p class="card-body">
-          A six-pillar composite that surfaces structural vulnerability across a universe of instruments —
-          before it shows up in realised loss. Decomposable into its drivers. Updated daily.
+          A six-pillar composite that surfaces structural vulnerability across a universe of instruments.
+          Decomposable into its drivers. Updated each weekday.
         </p>
         <div class="card-tags">
           <span>Drawdown · CVaR · Contagion</span><br>
@@ -987,12 +1001,12 @@
         <p class="card-body">
           A three-model ensemble on world (ACWI) volatility and drawdown — a deterministic state machine,
           a walk-forward Hidden Markov Model, and a Gaussian Mixture cross-check — voting Moderate, Stressed
-          or Crisis by union-of-risk consensus. The HMM's posteriors are built to flag transition risk
-          before the headline call moves.
+          or Crisis by consensus, with the most severe model call winning. The HMM also reports the
+          probability of each regime, estimated from data up to the current session only.
         </p>
         <div class="card-tags">
           <span>State Machine · HMM · GMM</span><br>
-          <span>Consensus · Transition Risk</span>
+          <span>Consensus · Regime Probabilities</span>
         </div>
       </div>
 
@@ -1003,14 +1017,16 @@
         <div class="card-num">03</div>
         <div class="card-title">Fear &amp; Greed</div>
         <p class="card-body">
-          BK/IQ's own build on the well-known fear/greed framework — seven 0–100 signals (momentum,
-          breadth, strength, credit and safe-haven demand) scored across the full ~100-instrument
-          universe rather than the S&amp;P 500 alone. Where options-flow data isn't freely available,
-          VIX term structure stands in as the volatility-panic signal.
+          BK/IQ's own build on the well-known fear/greed framework — seven 0–100 signals (volatility,
+          momentum, breadth, safe haven, junk bonds, strength and term structure), with breadth and
+          strength measured across 108 instruments rather than the S&amp;P 500 alone. Volatility and
+          term structure are separate components: the first ranks the VIX against its 50-session
+          average, the second ranks the VIX/VIX3M ratio.
         </p>
         <div class="card-tags">
-          <span>Momentum · Breadth · Strength</span><br>
-          <span>Credit · Safe Haven · Vol Term</span>
+          <span>Volatility · Momentum · Breadth</span><br>
+          <span>Safe Haven · Junk Bonds</span><br>
+          <span>Strength · Term Structure</span>
         </div>
       </div>
 
@@ -1021,11 +1037,13 @@
         <div class="card-num">04</div>
         <div class="card-title">Cross-Asset Signals</div>
         <p class="card-body">
-          Observational signals synthesised from fragility, regime fit, momentum and cross-asset sentiment.
-          Descriptive only. No position recommendations, no buy/sell calls.
+          A descriptive ranking of the scored instruments by opportunity score: 0.30 × momentum
+          + 0.25 × inverse fragility + 0.20 × regime fit + 0.15 × signal (GREEN / AMBER / RED)
+          + 0.10 × volatility trend, each factor 0–100. Four rule-based screens sit alongside:
+          INCREASE, REDUCE, CONTRARIAN and TOP RISKS. Not a recommendation and not investment advice.
         </p>
         <div class="card-tags">
-          <span>Four-tier framework</span><br>
+          <span>Four screens</span><br>
           <span>Descriptive · Decomposable</span>
         </div>
       </div>
@@ -1038,12 +1056,12 @@
         <div class="card-title">AI Markets</div>
         <p class="card-body">
           Investor interest in AI-exposed markets has been intense enough this year to
-          warrant its own dedicated read: a 19-instrument basket across the value chain
+          warrant its own dedicated read: the AI Markets basket, across the value chain
           &mdash; compute, silicon, hyperscalers, power, credit &mdash; grouped by layer
-          rather than by ETF, refreshed daily.
+          rather than by ETF, refreshed each weekday.
         </p>
         <div class="card-tags">
-          <a href="https://dashboard.bkiqmarkets.com/ai.html" style="color: var(--brass-deep); text-decoration: none; border-bottom: 1px solid var(--rule);">Read the AI Pulse notes &rarr;</a>
+          <a href="https://dashboard.bkiqmarkets.com/ai-pulse/" style="color: var(--brass-deep); text-decoration: none; border-bottom: 1px solid var(--rule);">Read the AI Pulse notes &rarr;</a>
         </div>
       </div>
     </div>
@@ -1158,7 +1176,7 @@
       <div class="disclosure-item">
         <h4>Contact</h4>
         <p>
-          General correspondence: <a href="mailto:bhavesh113@gmail.com" style="color: var(--brass-deep); text-decoration: none; border-bottom: 1px solid var(--rule);">bhavesh113@gmail.com</a>.
+          General correspondence: via <a href="https://www.linkedin.com/in/bhavesh-kamdar-frm-cqf-8ba4178" target="_blank" rel="noopener noreferrer" style="color: var(--brass-deep); text-decoration: none; border-bottom: 1px solid var(--rule);">LinkedIn</a>.
           The author does not accept client engagements, paid consulting, or commercial enquiries
           in connection with this site.
         </p>
@@ -1172,7 +1190,7 @@
     <div class="footer-grid">
       <div class="brand-dark">BK<span>/</span>IQ</div>
       <div class="footer-fine">
-        Personal research notes · Singapore · Hobby project, written in spare evenings · Updated daily markets-open
+        Personal research notes · Singapore · Hobby project, written in spare evenings · Updated each weekday
       </div>
       <div class="footer-right">
         Not investment advice<br>
@@ -1197,7 +1215,7 @@
     }
 
     // Feed's as_of comes as "YYYY-MM-DD HH:MM UTC" — convert to SGT so it matches
-    // the "07:00 SGT" convention used everywhere else on this page. Falls back to
+    // the SGT convention used everywhere else on this page. Falls back to
     // the raw string if the format ever changes, rather than showing nothing.
     function formatAsOfSGT(raw) {
       var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}) UTC$/.exec(raw || '');
